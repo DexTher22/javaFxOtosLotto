@@ -6,14 +6,14 @@ import java.io.PrintWriter;
 import java.nio.charset.Charset;
 
 public class Store {
-    public void writeNumbers(String line) {
+    public static void writeNumbers(String line) {
         try {
             tryWriteNumbers(line);
         } catch (IOException e) {
             e.getMessage();
         }
     }
-    private void tryWriteNumbers(String line) throws IOException {
+    private static void tryWriteNumbers(String line) throws IOException {
         FileWriter fileWriter = new FileWriter("szelvenyek.txt",
             Charset.forName("utf-8"), true
         );

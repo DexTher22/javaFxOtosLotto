@@ -52,6 +52,7 @@ public class MainController {
             count++;
         }
         System.out.println(sb);
+        Store.writeNumbers(sb.toString());
     }
 
     @FXML
