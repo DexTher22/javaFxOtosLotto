@@ -6,6 +6,8 @@ import java.util.Set;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -22,6 +24,13 @@ public class MainController {
 
     @FXML
     void onClickAboutButton(ActionEvent event) {
+        
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Névjegy");
+        alert.setHeaderText("Otoslotto");
+        alert.setContentText("Otoslotto\nVerzió: 1.0\nSzerző: Magyar Márk");
+        alert.initOwner(App.currentStage);
+        alert.show();
 
     }
 
@@ -33,6 +42,16 @@ public class MainController {
 
     @FXML
     void onClickSaveButton(ActionEvent event) {
+        StringBuffer sb = new StringBuffer();
+        int count = 0;
+        for(Integer number : numberSet) {
+            sb.append(number);
+            if(numberSet.size() > count) {
+                sb.append(':');
+            }
+            count++;
+        }
+        System.out.println(sb);
     }
 
     @FXML
